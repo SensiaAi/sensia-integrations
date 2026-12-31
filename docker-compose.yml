@@ -1,0 +1,29 @@
+# Sensia v1.0 tool stack — template only. Copy .env.example to .env and fill real values locally.
+# Dify and LangGraph run from their own official stacks; point DIFY_BASE_URL / LANGGRAPH_BASE_URL at them.
+services:
+  n8n:
+    image: docker.n8n.io/n8nio/n8n
+    ports: ["5678:5678"]
+    environment:
+      - N8N_HOST=${N8N_HOST:-localhost}
+      - SENSIA_BASE_URL=${SENSIA_BASE_URL:-}
+      - SENSIA_API_KEY=${SENSIA_API_KEY:-}
+    volumes: ["n8n_data:/home/node/.n8n"]
+  flowise:
+    image: flowiseai/flowise
+    ports: ["3000:3000"]
+    environment:
+      - SENSIA_BASE_URL=${SENSIA_BASE_URL:-}
+      - SENSIA_API_KEY=${SENSIA_API_KEY:-}
+    volumes: ["flowise_data:/root/.flowise"]
+  open-webui:
+    image: ghcr.io/open-webui/open-webui:main
+    ports: ["3001:8080"]
+    environment:
+      - OPENAI_API_BASE_URL=${SENSIA_BASE_URL:-}
+      - OPENAI_API_KEY=${SENSIA_API_KEY:-}
+    volumes: ["open_webui_data:/app/backend/data"]
+volumes:
+  n8n_data:
+  flowise_data:
+  open_webui_data:
